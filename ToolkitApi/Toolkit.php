@@ -137,7 +137,7 @@ class Toolkit implements ToolkitInterface
     /**
      * if passing an existing resource and naming, don't need the other params.
      *
-     * @param string|resource|PDO|Odbc\Connection $databaseNameOrResource
+     * @param string|resource|PDO|Odbc\Connection|null $databaseNameOrResource
      * @param string $userOrI5NamingFlag 0 = DB2_I5_NAMING_OFF or 1 = DB2_I5_NAMING_ON
      * @param string $password
      * @param string $transportType (http, ibm_db2, odbc, ssh, local)
@@ -155,6 +155,11 @@ class Toolkit implements ToolkitInterface
             $options = array("isPersistent" => $options);
         } else if (is_array($options)) {
             $isPersistent = array_key_exists("isPersistent", $options) ? $options["isPersistent"] : false;
+        }
+
+        // null (e.g. an unset variable) used to behave like '' (the ('', '', '') style of connection), so keep accepting it.
+        if ($databaseNameOrResource === null) {
+            $databaseNameOrResource = '';
         }
 
         // stop any types that are not valid for first parameter. Invalid values may cause toolkit to try to create another database connection.
