@@ -224,11 +224,12 @@ final class ToolkitTest extends TestCase
         new Toolkit($resource);
     }
 
-    public function testDatabaseNameOrResourceIsNotNull(): void
+    public function testNullDatabaseNameOrResourceIsTreatedAsEmptyString(): void
     {
-        $resource = null;
-        $this->expectException(Exception::class);
-        new Toolkit($resource);
+        // e.g. an unset variable was passed. Before the type check was added
+        // this behaved the same as the ('', '', '') style of connection.
+        $toolkit = new Toolkit(null, '0', 'testPwd', 'http', false);
+        $this->assertInstanceOf(Toolkit::class, $toolkit);
     }
 
 }
